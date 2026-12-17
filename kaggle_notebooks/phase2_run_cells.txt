@@ -13,11 +13,11 @@ Architecture (no-sync project):
 Plan:
   Cell 0: BEFORE OPENING COLAB, run locally:
               python3 scripts/build_colab_code_zip.py
-          Produces ~/Downloads/p79_code.zip (~150 KB).
+          Produces ~/Downloads/analysis_code.zip (~150 KB).
           Drag-and-drop the zip into the Colab Files panel after Cell 1.
 
   Cell 1: Mount Drive
-  Cell 2: Unzip the uploaded code into /content/p79
+  Cell 2: Unzip the uploaded code into /content/analysis
           (Option B alternative documented inside Cell 2.)
   Cell 3: Install Python deps not pre-installed on Colab
   Cell 4: Preflight -- check input availability for both cohorts
@@ -42,12 +42,12 @@ drive.mount('/content/drive')
 import os
 print('Drive mounted:', os.path.exists('/content/drive/MyDrive'))
 
-# After this cell runs, drag-and-drop p79_code.zip from your local Downloads
+# After this cell runs, drag-and-drop analysis_code.zip from your local Downloads
 # into the Colab Files panel (left sidebar). Then run Cell 2.
 
 
 # ===== Cell 2: Unzip the uploaded code into Colab =====
-# Default: Option A (zip-and-upload). Drag p79_code.zip into the Files panel
+# Default: Option A (zip-and-upload). Drag analysis_code.zip into the Files panel
 # after Cell 1, then run this cell.
 #
 # Option B (rsync code-only Drive mirror): if you push src/ + scripts/ + tests/ +
@@ -58,8 +58,8 @@ import os, sys, shutil, zipfile
 
 USE_DRIVE_MIRROR = False                              # flip True to use Option B
 DRIVE_MIRROR_PATH = f'{REPO_ROOT}'
-ZIP_PATH = '/content/p79_code.zip'                    # default Files-panel upload location
-COLAB_REPO = '/content/p79'
+ZIP_PATH = '/content/analysis_code.zip'                    # default Files-panel upload location
+COLAB_REPO = '/content/analysis'
 
 if os.path.exists(COLAB_REPO):
     shutil.rmtree(COLAB_REPO)
@@ -70,7 +70,7 @@ if USE_DRIVE_MIRROR:
     print(f'Repo synced from Drive mirror into {COLAB_REPO}')
 else:
     assert os.path.exists(ZIP_PATH), (
-        f'Upload p79_code.zip via the Files panel first, then re-run this cell. '
+        f'Upload analysis_code.zip via the Files panel first, then re-run this cell. '
         f'(Expected at {ZIP_PATH}.)'
     )
     os.makedirs(COLAB_REPO, exist_ok=True)
@@ -416,7 +416,7 @@ print(f'  Drive source: {STAGE_SMALL}')
 #   python3 scripts/pull_phase2_outputs_from_drive.py
 #
 # Then upload to OSF:
-#   python3 scripts/osf_upload_admin_artefacts.py --token-file ~/.osf_token_p79 \
+#   python3 scripts/osf_upload_admin_artefacts.py --token-file ~/.osf_token \
 #       --files data/processed/phase2_autopet_iii_primary_wcv.parquet \
 #               data/processed/phase2_autopet_i_sensitivity_wcv.parquet \
 #               data/processed/phase2_sa28_comparison.csv \

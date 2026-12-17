@@ -10,7 +10,7 @@ Outputs:
   - data/interim/hecktor_freeze_metadata.json (cohort SHA-256 + reference)
 
 Architecture:
-  Local: code (already in p79_code.zip), Amendment 8 in osf/amendment_log.md
+  Local: code (already in analysis_code.zip), Amendment 8 in osf/amendment_log.md
   Drive: HECKTOR 2025 zip at /MyDrive/HECKTOR 2025/hecktor_2025_training_defaced.zip
          (acquired 2026-04-29; SHA 1abcf1d9...)
   Colab: ephemeral runtime; pre-stages zip locally per the parallel project pattern
@@ -23,7 +23,7 @@ majority within each component.
 
 Cell sequence:
   Cell 1: Mount Drive
-  Cell 2: Unzip the uploaded p79_code.zip into /content/p79
+  Cell 2: Unzip the uploaded analysis_code.zip into /content/analysis
           (re-build with: python3 scripts/build_colab_code_zip.py)
   Cell 3: Install deps
   Cell 4: Stage HECKTOR zip locally (~10-15 min, idempotent SHA-verified)
@@ -40,14 +40,14 @@ from google.colab import drive
 drive.mount('/content/drive')
 import os
 print('Drive mounted:', os.path.exists('/content/drive/MyDrive'))
-# After this cell: drag p79_code.zip from ~/Downloads into the Colab Files panel.
+# After this cell: drag analysis_code.zip from ~/Downloads into the Colab Files panel.
 
 
 # ===== Cell 2: Unzip uploaded code =====
 import os, sys, shutil, zipfile
-ZIP_PATH = '/content/p79_code.zip'
-COLAB_REPO = '/content/p79'
-assert os.path.exists(ZIP_PATH), 'Upload p79_code.zip via Files panel first'
+ZIP_PATH = '/content/analysis_code.zip'
+COLAB_REPO = '/content/analysis'
+assert os.path.exists(ZIP_PATH), 'Upload analysis_code.zip via Files panel first'
 if os.path.exists(COLAB_REPO):
     shutil.rmtree(COLAB_REPO)
 os.makedirs(COLAB_REPO, exist_ok=True)

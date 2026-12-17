@@ -518,7 +518,7 @@ def fig09_pipeline_overview():
     for x in [1.3, 3.7, 6.1, 8.6]:
         arrow(x, 1.2, x, 0.8)
 
-    ax.text(5.0, 6.05, "Project 79: Conformal SUV Theranostic - end-to-end pipeline",
+    ax.text(5.0, 6.05, "Conformal SUV quantification: end-to-end pipeline",
             ha="center", va="center", fontsize=10, fontweight="bold")
 
     # Legend

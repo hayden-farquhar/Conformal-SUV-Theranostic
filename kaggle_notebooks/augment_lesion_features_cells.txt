@@ -28,7 +28,7 @@ original until you've sanity-checked the output. After all three pass:
   - File Amendment 10 documenting the schema fix.
   - Then commit Phase 3 if the verdicts make sense.
 
-Before opening Colab: rebuild p79_code.zip locally with:
+Before opening Colab: rebuild analysis_code.zip locally with:
     python3 scripts/build_colab_code_zip.py
 
 ================================================================================
@@ -39,15 +39,15 @@ from google.colab import drive
 drive.mount('/content/drive')
 import os
 print('Drive mounted:', os.path.exists('/content/drive/MyDrive'))
-# Then drag p79_code.zip from ~/Downloads into the Colab Files panel.
+# Then drag analysis_code.zip from ~/Downloads into the Colab Files panel.
 
 
 # ===== Cell 2: Unzip code =====
 import os, sys, shutil, zipfile
 
-ZIP_PATH = '/content/p79_code.zip'
-COLAB_REPO = '/content/p79'
-assert os.path.exists(ZIP_PATH), 'Upload p79_code.zip via Files panel first'
+ZIP_PATH = '/content/analysis_code.zip'
+COLAB_REPO = '/content/analysis'
+assert os.path.exists(ZIP_PATH), 'Upload analysis_code.zip via Files panel first'
 if os.path.exists(COLAB_REPO):
     shutil.rmtree(COLAB_REPO)
 os.makedirs(COLAB_REPO, exist_ok=True)
@@ -216,7 +216,7 @@ if result.returncode != 0:
 
 # ===== Cell B1: Augment =====
 # Resolves the input parquet from any of these locations (in priority order):
-#   1. /content/p79/data/interim/lesion_tables/autopet_iii_lesions_reviewed.parquet
+#   1. /content/analysis/data/interim/lesion_tables/autopet_iii_lesions_reviewed.parquet
 #      (present if you used a code zip rebuilt 2026-04-30 or later)
 #   2. /content/autopet_iii_lesions_reviewed.parquet
 #      (present if you dragged the file directly into the Colab Files panel)
@@ -230,7 +230,7 @@ import SimpleITK as sitk
 from src.features.augment_lesion_features import augment_case
 
 CANDIDATE_PARQUETS = [
-    '/content/p79/data/interim/lesion_tables/autopet_iii_lesions_reviewed.parquet',
+    '/content/analysis/data/interim/lesion_tables/autopet_iii_lesions_reviewed.parquet',
     '/content/autopet_iii_lesions_reviewed.parquet',
     f'{WORK_DIR}/autopet_iii/autopet_iii_lesions_reviewed.parquet',
 ]
@@ -374,11 +374,11 @@ AUTOPET_I_LESIONS_OUT = f'{WORK_DIR}/autopet_i/lesion_features_v3.parquet'
 
 # Resolve input parquet from any of these (priority order):
 #   1. {WORK_DIR}/autopet_i/lesion_features_v2.parquet  (Drive)
-#   2. /content/p79/data/interim/lesion_tables/autopet_i_lesions.parquet  (rebuilt zip 2026-04-30+)
+#   2. /content/analysis/data/interim/lesion_tables/autopet_i_lesions.parquet  (rebuilt zip 2026-04-30+)
 #   3. /content/autopet_i_lesions.parquet  (dragged in via Files panel)
 CANDIDATE_PARQUETS_I = [
     f'{WORK_DIR}/autopet_i/lesion_features_v2.parquet',
-    '/content/p79/data/interim/lesion_tables/autopet_i_lesions.parquet',
+    '/content/analysis/data/interim/lesion_tables/autopet_i_lesions.parquet',
     '/content/autopet_i_lesions.parquet',
 ]
 AUTOPET_I_LESIONS_IN = next((p for p in CANDIDATE_PARQUETS_I if os.path.exists(p)), None)
